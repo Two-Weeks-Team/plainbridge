@@ -1,17 +1,16 @@
 # PlainBridge — Session Handoff
 
 > New session: `cd ~/Documents/GitHub/plainbridge` then `/handon` (this file is at repo root).
-> Concept rationale and hackathon facts live in the tracking repo:
-> `~/Documents/GitHub/hackathon-submissions/projects/gemma-4-good-hackathon/`
-> (`planning/plainbridge-ideation.md`, `sources/`).
 
 Last updated: 2026-05-12 KST.
+
+> **⚠️ Target event status (2026-05-12): the Gemma 4 Good Hackathon submission was DROPPED** — video-quality bar too high relative to capacity, per analysis of Gemma 3n winning entries. **This repo is kept and is currently unassigned.** Repurpose candidates: Google for Startups AI Agents Challenge (deadline 2026-06-06, D-25) or Google Cloud Rapid Agent Hackathon (deadline 2026-06-12, D-31) — decision pending. The engine is local-model + structured function-call output, which fits an "AI agent" framing with light reframing. Until a target is chosen, treat §4 items 1–3 (real model run, 2nd scenario, web surface) as the productive direction; §4 items 4–5 (video script, Kaggle writeup) are on hold / event-specific.
 
 ---
 
 ## §0 — Two-line summary
 
-PlainBridge is a Gemma 4 Good Hackathon submission candidate (deadline **2026-05-19 08:59 KST, D-6**). Local Gemma 4 turns a hard-to-understand life document (school notice, clinic sheet, housing letter, public-service form) into a validated structure: plain-language summary + next steps + questions to ask + risk flags + practice dialogue — all on-device. **The core engine (schema, validator, prompt builder, extractor, MLX runner, CLI, 18 tests) is implemented and passing in this repo.** Next: capture a real Gemma 4 run, build the web surface, add a 2nd scenario, write the 3-minute video script, draft the Kaggle writeup.
+PlainBridge: local Gemma 4 turns a hard-to-understand life document (school notice, clinic sheet, housing letter, public-service form) into a validated structure: plain-language summary + next steps + questions to ask + risk flags + practice dialogue — all on-device. **The core engine (schema, validator, prompt builder, extractor, MLX runner, CLI, 18 tests) is implemented and passing in this repo.** Originally built for the Gemma 4 Good Hackathon (now dropped — see banner above); repo retained for possible repurpose. Next productive step: capture a real Gemma 4 run on the example input and tune the prompt.
 
 ---
 

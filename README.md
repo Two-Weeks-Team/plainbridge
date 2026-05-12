@@ -7,8 +7,9 @@ plain-language structure: summary, next steps, questions to ask, risk flags, and
 short practice dialogue. It runs Gemma 4 on your device, so sensitive documents
 never leave it.
 
-Built for the Gemma 4 Good Hackathon. This repository is the engine + CLI + tests;
-the hosted web surface and submission assets are tracked separately.
+Originally built for the Gemma 4 Good Hackathon (that submission was dropped on
+2026-05-12 over its video-quality bar; this repo is retained and may be
+repurposed — see `HANDOFF.md`). This repository is the engine + CLI + tests.
 
 ## What's here
 
