@@ -1,0 +1,99 @@
+{
+  "id": "school-notice-ko",
+  "title": "Korean elementary school field-trip consent notice",
+  "note": "First demo scenario. The document_text is a realistic but synthetic notice (no real names). target_language English. reference_output is hand-authored to exercise the schema and to act as the echo-stub fixture in tests; it is NOT a claim about what Gemma 4 produces.",
+  "input": {
+    "document_text": "[○○초등학교 가정통신문]\n\n제목: 3학년 현장체험학습(소방안전체험관) 참가 동의 안내\n\n학부모님께,\n다가오는 5월 22일(목) 3학년 학생들을 대상으로 소방안전체험관 현장체험학습을 실시합니다.\n\n- 일시: 2026년 5월 22일(목) 09:00 ~ 14:30 (우천 시 5월 29일로 연기)\n- 장소: ○○시 소방안전체험관\n- 준비물: 도시락, 물, 우산, 편한 복장, 명찰\n- 비용: 1인 8,000원 (5월 16일까지 스쿨뱅킹 자동이체)\n- 제출: 아래 참가동의서를 5월 15일(금)까지 담임에게 제출\n- 미제출 시 참가가 어려우며, 알레르기·복용약·기저질환이 있는 경우 반드시 비고란에 기재해 주시기 바랍니다.\n\n문의: 3학년 교무실 02-000-0000",
+    "target_language": "English",
+    "source_language": "Korean",
+    "situation": "I got this from my 3rd-grade child's school and I do not read Korean well."
+  },
+  "reference_output": {
+    "name": "record_plainbridge_result",
+    "arguments": {
+      "document_summary": {
+        "plain_language": "This is a notice from your child's elementary school. The 3rd grade is going on a field trip to a fire-safety experience center on Thursday, May 22, 2026. The school needs you to sign and return a consent form, and to allow an automatic bank payment of 8,000 KRW per child.",
+        "document_type": "school field-trip consent notice",
+        "source_language": "Korean",
+        "confidence": "high"
+      },
+      "next_steps": [
+        {
+          "action": "Sign the attached consent form and give it to your child's homeroom teacher.",
+          "deadline": "Friday, May 15, 2026",
+          "required_materials": ["the consent form from the school"],
+          "confidence": "high"
+        },
+        {
+          "action": "Make sure your school-banking account can be auto-debited for the trip fee.",
+          "deadline": "Friday, May 16, 2026",
+          "required_materials": ["8,000 KRW available in the school-banking account"],
+          "confidence": "high"
+        },
+        {
+          "action": "On the morning of the trip, pack a lunch box, water, an umbrella, comfortable clothes, and a name tag for your child.",
+          "deadline": "Thursday, May 22, 2026 (or May 29 if it rains)",
+          "required_materials": ["lunch box", "water", "umbrella", "comfortable clothes", "name tag"],
+          "confidence": "high"
+        },
+        {
+          "action": "If your child has allergies, takes medication, or has a health condition, write it in the remarks section of the consent form.",
+          "deadline": "Friday, May 15, 2026",
+          "required_materials": ["the consent form from the school"],
+          "confidence": "medium"
+        }
+      ],
+      "questions_to_ask": [
+        {
+          "question": "My child cannot return the form by May 15 — is there any way they can still join the trip?",
+          "ask_to": "the 3rd-grade homeroom teacher",
+          "why": "The notice says participation is difficult without the form, but does not say it is impossible."
+        },
+        {
+          "question": "Where exactly do students gather and get picked up, and is there a separate consent for the bus?",
+          "ask_to": "the 3rd-grade office (02-000-0000)",
+          "why": "The notice gives a time window but not a meeting point."
+        }
+      ],
+      "risk_flags": [
+        {
+          "type": "deadline",
+          "message": "Two different deadlines: consent form by May 15, payment by May 16. Missing either may block participation.",
+          "requires_human_confirmation": false
+        },
+        {
+          "type": "medical",
+          "message": "Allergy / medication / health-condition information must be reported on the form. PlainBridge cannot judge medical needs — confirm with the teacher and, if needed, your child's doctor.",
+          "requires_human_confirmation": true
+        },
+        {
+          "type": "translation_uncertainty",
+          "message": "This explanation is a translation of a Korean notice. Have the school or a Korean-reading person confirm dates and the payment amount before acting.",
+          "requires_human_confirmation": true
+        }
+      ],
+      "practice_dialogue": [
+        {
+          "role": "user",
+          "line": "안녕하세요, 3학년 ○○○ 학부모입니다. 현장체험학습 동의서 관련해서 여쭤보고 싶어요.",
+          "plain_translation": "Hello, I'm the parent of ○○○ in 3rd grade. I'd like to ask about the field-trip consent form."
+        },
+        {
+          "role": "staff",
+          "line": "네, 동의서는 5월 15일까지 담임 선생님께 제출해 주시면 됩니다.",
+          "plain_translation": "Sure — please submit the consent form to the homeroom teacher by May 15."
+        },
+        {
+          "role": "user",
+          "line": "아이가 알레르기가 있는데 어디에 적어야 하나요?",
+          "plain_translation": "My child has an allergy — where should I write that down?"
+        },
+        {
+          "role": "staff",
+          "line": "동의서 비고란에 적어 주시고, 담임 선생님께도 따로 말씀해 주세요.",
+          "plain_translation": "Write it in the remarks section of the form, and also tell the homeroom teacher directly."
+        }
+      ]
+    }
+  }
+}
